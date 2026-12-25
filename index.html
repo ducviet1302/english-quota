@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Quota — Input-Only</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #253349;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f5c451;
+      --accent-soft: rgba(245, 196, 81, 0.14);
+      --done: #34d399;
+      --done-soft: rgba(52, 211, 153, 0.16);
+      --mvd: #38bdf8;
+      --mvd-soft: rgba(56, 189, 248, 0.14);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #172544 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container { max-width: 700px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    h1 { font-size: 1.45rem; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    .status-pill.complete {
+      background: var(--done-soft);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--done);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn.mvd-active {
+      background: var(--mvd-soft);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: var(--mvd);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .player-wrap { display: none; margin-bottom: 14px; }
+    .player-wrap.active { display: block; }
+    .player-box {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border);
+    }
+    .player-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .player-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .task-list { display: flex; flex-direction: column; gap: 9px; }
+    .task {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.45);
+      cursor: pointer;
+    }
+    .task.checked { background: var(--done-soft); border-color: rgba(52, 211, 153, 0.4); }
+    .task input[type="checkbox"] {
+      width: 18px; height: 18px; margin-top: 2px;
+    }
+    .task-title { font-weight: 600; font-size: 0.95rem; }
+    .task.checked .task-title { text-decoration: line-through; color: #cbd5e1; }
+    .task-desc { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .sentence-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .sentence-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.5);
+      cursor: pointer;
+    }
+    .sentence-text { font-size: 0.9rem; }
+    .sentence-play {
+      font-size: 0.76rem;
+      color: var(--accent);
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      background: rgba(245, 196, 81, 0.08);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 78px;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    .video-list { display: flex; flex-direction: column; gap: 9px; }
+    .video-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.45);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+    }
+    .video-title { font-weight: 600; font-size: 0.91rem; display: block; }
+    .video-meta { font-size: 0.79rem; color: var(--muted); display: block; margin-top: 2px; }
+    .video-action {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 196, 81, 0.35);
+    }
+
+    .footer-note { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>English Quota</h1>
+        <p class="subtitle">Input-Only KPI • Tự do thời gian</p>
+      </div>
+      <div id="statusPill" class="status-pill">0 / 3 ô</div>
+    </header>
+
+    <div class="controls">
+      <button id="mvdToggle" class="btn" type="button">Chế độ 10% (MVD): Tắt</button>
+      <button id="resetBtn" class="btn" type="button">Reset lượt hôm nay</button>
+    </div>
+
+    <section id="playerWrap" class="card player-wrap">
+      <div class="player-header">
+        <span id="playerTitle" style="font-weight:600;">Đang phát</span>
+        <button id="closePlayerBtn" class="btn" type="button" style="padding:4px 10px;">Đóng</button>
+      </div>
+      <div class="player-box">
+        <iframe id="ytFrame" allow="autoplay; encrypted-media"></iframe>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>3 hành động trước khi đi ngủ</span>
+        <span id="doneMsg"></span>
+      </div>
+      <div class="task-list">
+        <label class="task" data-id="nap">
+          <input type="checkbox" />
+          <div>
+            <div class="task-title" data-normal="1. Nạp (3 phút)" data-mvd="1. Nạp (30 giây)">1. Nạp (3 phút)</div>
+            <div class="task-desc">Nghe 1 đoạn video có phụ đề tiếng Anh. Không tra từ điển, không ghi chép.</div>
+          </div>
+        </label>
+        <label class="task" data-id="nhai">
+          <input type="checkbox" />
+          <div>
+            <div class="task-title">2. Nhại (2 phút)</div>
+            <div class="task-desc">Chọn 3 câu từ danh sách bên dưới, đọc to mỗi câu 2 lần.</div>
+          </div>
+        </label>
+        <label class="task" data-id="xuat">
+          <input type="checkbox" />
+          <div>
+            <div class="task-title">3. Xuất (2 phút)</div>
+            <div class="task-desc">Gõ 2 câu tiếng Anh vào ô bên dưới. Sai ngữ pháp kệ nó.</div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>2. Nhại — Danh sách câu trong video</span>
+        <span id="activeVideoTitle" style="font-size:0.75rem; color:var(--muted);">Video 1</span>
+      </div>
+      <div id="sentenceList" class="sentence-list">
+        <div class="sentence-item" onclick="speak('What is your favourite season?')">
+          <span class="sentence-text">What is your favourite season?</span>
+          <span class="sentence-play">🔊 Nghe mẫu</span>
+        </div>
+        <div class="sentence-item" onclick="speak('Do you prefer it when it is hot, cold, dry or wet?')">
+          <span class="sentence-text">Do you prefer it when it is hot, cold, dry or wet?</span>
+          <span class="sentence-play">🔊 Nghe mẫu</span>
+        </div>
+        <div class="sentence-item" onclick="speak('Many people find the winter months hard.')">
+          <span class="sentence-text">Many people find the winter months hard.</span>
+          <span class="sentence-play">🔊 Nghe mẫu</span>
+        </div>
+        <div class="sentence-item" onclick="speak('There are things we can do to cheer ourselves up.')">
+          <span class="sentence-text">There are things we can do to cheer ourselves up.</span>
+          <span class="sentence-play">🔊 Nghe mẫu</span>
+        </div>
+      </div>
+      <p style="font-size:0.75rem; color:var(--muted); margin-top:8px;">Chạm vào câu bất kỳ để nghe phát âm.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><span>3. Xuất — Ghi chú tự lưu nháp</span></div>
+      <textarea id="outputText" placeholder="Gõ 2 câu tiếng Anh mô tả trạng thái hiện tại..."></textarea>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><span>Hàng đợi 5 video</span></div>
+      <div class="video-list">
+        <button type="button" class="video-item" onclick="openVideo('Xeo5bOP7PFc', 'How to love winter (even if you hate it!)', [
+          'What is your favourite season?',
+          'Do you prefer it when it is hot, cold, dry or wet?',
+          'Many people find the winter months hard.',
+          'There are things we can do to cheer ourselves up.'
+        ])">
+          <div>
+            <span class="video-title">1. How to love winter (even if you hate it!)</span>
+            <span class="video-meta">BBC Learning English</span>
+          </div>
+          <span class="video-action">Phát tại chỗ</span>
+        </button>
+
+        <button type="button" class="video-item" onclick="openVideo('vyPofYmxIJA', 'Everyday Grammar Video: Population', [
+          'We should continue talking about the noun population.',
+          'Experts said the population declined by one percent.',
+          'Overpopulation means too many people.'
+        ])">
+          <div>
+            <span class="video-title">2. Everyday Grammar Video: 'Population'</span>
+            <span class="video-meta">VOA Learning English</span>
+          </div>
+          <span class="video-action">Phát tại chỗ</span>
+        </button>
+
+        <button type="button" class="video-item" onclick="openVideo('N2uQWfV6Jr4', '4 ways to fix your attention span', [
+          'Our attention is being pulled in more directions than ever before.',
+          'How can you improve and better protect your attention span?',
+          'Give your brain the best chance at focusing.'
+        ])">
+          <div>
+            <span class="video-title">3. 4 ways to fix your attention span</span>
+            <span class="video-meta">TED-Ed</span>
+          </div>
+          <span class="video-action">Phát tại chỗ</span>
+        </button>
+
+        <button type="button" class="video-item" onclick="openVideo('AmlF6xq2SaQ', 'Easy English 11 - New York', [
+          'What do you like about your city?',
+          'I really love the energy of the streets.',
+          'It can be crowded, but it never feels boring.'
+        ])">
+          <div>
+            <span class="video-title">4. Easy English 11 - New York</span>
+            <span class="video-meta">Easy Languages</span>
+          </div>
+          <span class="video-action">Phát tại chỗ</span>
+        </button>
+
+        <button type="button" class="video-item" onclick="openVideo('7G09ElS_2-A', 'That will teach you!', [
+          'That will teach you to stay up so late!',
+          'We use this phrase when someone does something silly.',
+          'Well, that will teach you to check the weather first.'
+        ])">
+          <div>
+            <span class="video-title">5. That will teach you!</span>
+            <span class="video-meta">BBC Learning English</span>
+          </div>
+          <span class="video-action">Phát tại chỗ</span>
+        </button>
+      </div>
+    </section>
+
+    <p class="footer-note">Dữ liệu lưu cục bộ trên trình duyệt.</p>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "english_quota_v3_local";
+      var tasks = document.querySelectorAll(".task");
+      var statusPill = document.getElementById("statusPill");
+      var doneMsg = document.getElementById("doneMsg");
+      var mvdToggle = document.getElementById("mvdToggle");
+      var outputText = document.getElementById("outputText");
+      var playerWrap = document.getElementById("playerWrap");
+      var ytFrame = document.getElementById("ytFrame");
+      var closeBtn = document.getElementById("closePlayerBtn");
+      var playerTitle = document.getElementById("playerTitle");
+      var activeVideoTitle = document.getElementById("activeVideoTitle");
+      var sentenceList = document.getElementById("sentenceList");
+
+      var state = {
+        checked: { nap: false, nhai: false, xuat: false },
+        mvd: false,
+        outputText: ""
+      };
+
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) Object.assign(state, JSON.parse(raw));
+      } catch (e) {}
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function render() {
+        var count = 0;
+        tasks.forEach(function (el) {
+          var id = el.getAttribute("data-id");
+          var chk = el.querySelector("input[type='checkbox']");
+          if (chk) chk.checked = !!state.checked[id];
+          if (state.checked[id]) {
+            el.classList.add("checked");
+            count++;
+          } else {
+            el.classList.remove("checked");
+          }
+
+          var titleEl = el.querySelector(".task-title");
+          if (titleEl && state.mvd && id === "nap") {
+            titleEl.textContent = titleEl.getAttribute("data-mvd");
+          } else if (titleEl && id === "nap") {
+            titleEl.textContent = titleEl.getAttribute("data-normal");
+          }
+        });
+
+        if (mvdToggle) {
+          mvdToggle.textContent = state.mvd ? "Chế độ 10% (MVD): Bật" : "Chế độ 10% (MVD): Tắt";
+          mvdToggle.classList.toggle("mvd-active", state.mvd);
+        }
+
+        if (outputText && document.activeElement !== outputText) {
+          outputText.value = state.outputText || "";
+        }
+
+        if (statusPill) {
+          statusPill.textContent = count === 3 ? "✓ Hoàn thành (3 / 3)" : count + " / 3 ô";
+          statusPill.classList.toggle("complete", count === 3);
+        }
+        if (doneMsg) doneMsg.textContent = count === 3 ? "Đã xong" : "";
+      }
+
+      tasks.forEach(function (el) {
+        var chk = el.querySelector("input[type='checkbox']");
+        if (chk) {
+          chk.addEventListener("change", function () {
+            var id = el.getAttribute("data-id");
+            state.checked[id] = chk.checked;
+            save();
+            render();
+          });
+        }
+      });
+
+      if (mvdToggle) {
+        mvdToggle.addEventListener("click", function () {
+          state.mvd = !state.mvd;
+          save();
+          render();
+        });
+      }
+
+      if (outputText) {
+        outputText.addEventListener("input", function () {
+          state.outputText = outputText.value;
+          save();
+        });
+      }
+
+      if (document.getElementById("resetBtn")) {
+        document.getElementById("resetBtn").addEventListener("click", function () {
+          state.checked.nap = false;
+          state.checked.nhai = false;
+          state.checked.xuat = false;
+          state.outputText = "";
+          save();
+          render();
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", function () {
+          if (ytFrame) ytFrame.src = "";
+          if (playerWrap) playerWrap.classList.remove("active");
+        });
+      }
+
+      window.openVideo = function (id, title, sentences) {
+        if (playerTitle) playerTitle.textContent = title;
+        if (activeVideoTitle) activeVideoTitle.textContent = title;
+        if (ytFrame) ytFrame.src = "https://www.youtube.com/embed/" + id + "?autoplay=1";
+        if (playerWrap) playerWrap.classList.add("active");
+
+        if (sentenceList) {
+          sentenceList.innerHTML = "";
+          sentences.forEach(function (s) {
+            var div = document.createElement("div");
+            div.className = "sentence-item";
+            div.onclick = function () { speak(s); };
+            div.innerHTML = '<span class="sentence-text">' + s + '</span><span class="sentence-play">🔊 Nghe mẫu</span>';
+            sentenceList.appendChild(div);
+          });
+        }
+        try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
+      };
+
+      window.speak = function (text) {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          var utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "en-US";
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+        }
+      };
+
+      render();
+    })();
+  </script>
+</body>
+</html>
+
