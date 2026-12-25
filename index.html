@@ -266,7 +266,7 @@
         <label class="task" data-id="nap">
           <input type="checkbox" />
           <div>
-            <div class="task-title" data-normal="1. Nạp (3 minut)" data-mvd="1. Nạp (30 giây)">1. Nạp (3 phút)</div>
+            <div class="task-title" data-normal="1. Nạp (3 phút)" data-mvd="1. Nạp (30 giây)">1. Nạp (3 phút)</div>
             <div class="task-desc">Nghe 1 đoạn video có phụ đề tiếng Anh. Không tra từ điển, không ghi chép.</div>
           </div>
         </label>
@@ -311,7 +311,7 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = "english_quota_v5_local";
+      var STORAGE_KEY = "english_quota_v6_local";
       var tasks = document.querySelectorAll(".task");
       var statusPill = document.getElementById("statusPill");
       var doneMsg = document.getElementById("doneMsg");
@@ -326,7 +326,7 @@
       var sentenceList = document.getElementById("sentenceList");
       var videoListEl = document.getElementById("videoList");
 
-      // Khởi tạo danh sách video mẫu (bạn có thể thêm hàng ngàn mục vào mảng này)
+      // Kho video ngẫu nhiên
       var VIDEO_POOL = [
         { id: "Xeo5bOP7PFc", title: "How to love winter (even if you hate it!)", meta: "BBC Learning English", sentences: ["What is your favourite season?", "Do you prefer it when it is hot, cold, dry or wet?", "Many people find the winter months hard."] },
         { id: "vyPofYmxIJA", title: "Everyday Grammar Video: 'Population'", meta: "VOA Learning English", sentences: ["We should continue talking about the noun population.", "experts said the population declined by one percent."] },
@@ -335,7 +335,6 @@
         { id: "7G09ElS_2-A", title: "That will teach you! : The English We Speak", meta: "BBC Learning English", sentences: ["That will teach you to stay up so late!", "We use this phrase when someone does something silly."] },
         { id: "1ZpWfrPqDt4", title: "How to Start Over and Rebuild Your Life", meta: "The School of Life", sentences: ["It is completely normal to feel lost sometimes.", "Take one small step forward each day."] },
         { id: "JtX8yF6GfU0", title: "Why You Should Read Books", meta: "Better Than Yesterday", sentences: ["Reading opens up new perspectives.", "Knowledge is the best investment."] }
-        // Thêm tiếp các video khác theo đúng cấu trúc ở đây...
       ];
 
       function shuffle(array) {
@@ -460,6 +459,8 @@
           state.outputText = "";
           save();
           render();
+          currentQueue = getRandomVideos(VIDEO_POOL, 5);
+          renderVideoList();
         });
       }
 
@@ -506,3 +507,4 @@
   </script>
 </body>
 </html>
+
