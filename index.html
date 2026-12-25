@@ -231,7 +231,7 @@
     <header>
       <div>
         <h1>English Quota</h1>
-        <p class="subtitle">Input-Only KPI • Infinite Pool Ready</p>
+        <p class="subtitle">Input-Only KPI • Expanded Pool</p>
       </div>
       <div id="statusPill" class="status-pill">0 / 3 ô</div>
     </header>
@@ -311,7 +311,7 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = "english_quota_v6_local";
+      var STORAGE_KEY = "english_quota_v7_local";
       var tasks = document.querySelectorAll(".task");
       var statusPill = document.getElementById("statusPill");
       var doneMsg = document.getElementById("doneMsg");
@@ -326,15 +326,22 @@
       var sentenceList = document.getElementById("sentenceList");
       var videoListEl = document.getElementById("videoList");
 
-      // Kho video ngẫu nhiên
+      // Kho video đa dạng
       var VIDEO_POOL = [
         { id: "Xeo5bOP7PFc", title: "How to love winter (even if you hate it!)", meta: "BBC Learning English", sentences: ["What is your favourite season?", "Do you prefer it when it is hot, cold, dry or wet?", "Many people find the winter months hard."] },
-        { id: "vyPofYmxIJA", title: "Everyday Grammar Video: 'Population'", meta: "VOA Learning English", sentences: ["We should continue talking about the noun population.", "experts said the population declined by one percent."] },
+        { id: "vyPofYmxIJA", title: "Everyday Grammar Video: 'Population'", meta: "VOA Learning English", sentences: ["We should continue talking about the noun population.", "Experts said the population declined by one percent."] },
         { id: "N2uQWfV6Jr4", title: "4 ways to fix your attention span", meta: "TED-Ed", sentences: ["Our attention is being pulled in more directions than ever before.", "Give your brain the best chance at focusing."] },
         { id: "AmlF6xq2SaQ", title: "Easy English 11 - What do you like about New York?", meta: "Easy Languages", sentences: ["What do you like about your city?", "I really love the energy of the streets."] },
         { id: "7G09ElS_2-A", title: "That will teach you! : The English We Speak", meta: "BBC Learning English", sentences: ["That will teach you to stay up so late!", "We use this phrase when someone does something silly."] },
         { id: "1ZpWfrPqDt4", title: "How to Start Over and Rebuild Your Life", meta: "The School of Life", sentences: ["It is completely normal to feel lost sometimes.", "Take one small step forward each day."] },
-        { id: "JtX8yF6GfU0", title: "Why You Should Read Books", meta: "Better Than Yesterday", sentences: ["Reading opens up new perspectives.", "Knowledge is the best investment."] }
+        { id: "JtX8yF6GfU0", title: "Why You Should Read Books", meta: "Better Than Yesterday", sentences: ["Reading opens up new perspectives.", "Knowledge is the best investment."] },
+        { id: "hVimVzgtvL4", title: "Stop Saying 'Very' - Speak More English", meta: "BBC Learning English", sentences: ["Instead of very cold, you can say freezing.", "Improving your vocabulary makes speaking much better."] },
+        { id: "kAIpRRZIGkA", title: "The power of introverts", meta: "TED", sentences: ["Solitude matters and for some people it is a catalyst.", "We need to encourage new ways of thinking."] },
+        { id: "w56LpxhQjnY", title: "5 Common English Pronunciation Mistakes", meta: "English with Lucy", sentences: ["Many students struggle with silent letters.", "Practice speaking slowly to build confidence."] },
+        { id: "8Pjdg7fH100", title: "What is Imposter Syndrome and How to Combat It", meta: "The School of Life", sentences: ["It is common to feel like a fraud sometimes.", "Recognize your achievements objectively."] },
+        { id: "r9AcKWl2Kgg", title: "How Small Habits Make a Big Difference", meta: "Atomic Habits", sentences: ["You do not rise to the level of your goals.", "Small improvements compound over time."] },
+        { id: "S6P5d8m4mKk", title: "Learn English Through Story - Level 1", meta: "British Council", sentences: ["She walked down the quiet street.", "The sun was shining brightly in the morning."] },
+        { id: "GvjF3m3m0kU", title: "How to Listen Actively in English", meta: "FluentU", sentences: ["Focus on understanding the main idea first.", "Don't worry about every single word."] }
       ];
 
       function shuffle(array) {
@@ -507,4 +514,3 @@
   </script>
 </body>
 </html>
-
