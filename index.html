@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English Quota — Input-Only</title>
+  <title>English Quota — Infinite Pool</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -231,7 +231,7 @@
     <header>
       <div>
         <h1>English Quota</h1>
-        <p class="subtitle">Input-Only KPI • Tự do thời gian</p>
+        <p class="subtitle">Input-Only KPI • Infinite Pool Ready</p>
       </div>
       <div id="statusPill" class="status-pill">0 / 3 ô</div>
     </header>
@@ -244,11 +244,17 @@
     <section id="playerWrap" class="card player-wrap">
       <div class="player-header">
         <span id="playerTitle" style="font-weight:600;">Đang phát</span>
-        <button id="closePlayerBtn" class="btn" type="button" style="padding:4px 10px;">Đóng</button>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <a id="ytExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn" style="padding:4px 10px;text-decoration:none;font-size:0.78rem;">Mở Youtube</a>
+          <button id="closePlayerBtn" class="btn" type="button" style="padding:4px 10px;font-size:0.78rem;">Đóng</button>
+        </div>
       </div>
       <div class="player-box">
-        <iframe id="ytFrame" allow="autoplay; encrypted-media"></iframe>
+        <iframe id="ytFrame" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
       </div>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:8px;">
+        Nếu lỗi 153 do mở từ nội dung cục bộ, bấm <strong>Mở Youtube</strong> bên trên.
+      </p>
     </section>
 
     <section class="card">
@@ -260,7 +266,7 @@
         <label class="task" data-id="nap">
           <input type="checkbox" />
           <div>
-            <div class="task-title" data-normal="1. Nạp (3 phút)" data-mvd="1. Nạp (30 giây)">1. Nạp (3 phút)</div>
+            <div class="task-title" data-normal="1. Nạp (3 minut)" data-mvd="1. Nạp (30 giây)">1. Nạp (3 phút)</div>
             <div class="task-desc">Nghe 1 đoạn video có phụ đề tiếng Anh. Không tra từ điển, không ghi chép.</div>
           </div>
         </label>
@@ -286,24 +292,7 @@
         <span>2. Nhại — Danh sách câu trong video</span>
         <span id="activeVideoTitle" style="font-size:0.75rem; color:var(--muted);">Video 1</span>
       </div>
-      <div id="sentenceList" class="sentence-list">
-        <div class="sentence-item" onclick="speak('What is your favourite season?')">
-          <span class="sentence-text">What is your favourite season?</span>
-          <span class="sentence-play">🔊 Nghe mẫu</span>
-        </div>
-        <div class="sentence-item" onclick="speak('Do you prefer it when it is hot, cold, dry or wet?')">
-          <span class="sentence-text">Do you prefer it when it is hot, cold, dry or wet?</span>
-          <span class="sentence-play">🔊 Nghe mẫu</span>
-        </div>
-        <div class="sentence-item" onclick="speak('Many people find the winter months hard.')">
-          <span class="sentence-text">Many people find the winter months hard.</span>
-          <span class="sentence-play">🔊 Nghe mẫu</span>
-        </div>
-        <div class="sentence-item" onclick="speak('There are things we can do to cheer ourselves up.')">
-          <span class="sentence-text">There are things we can do to cheer ourselves up.</span>
-          <span class="sentence-play">🔊 Nghe mẫu</span>
-        </div>
-      </div>
+      <div id="sentenceList" class="sentence-list"></div>
       <p style="font-size:0.75rem; color:var(--muted); margin-top:8px;">Chạm vào câu bất kỳ để nghe phát âm.</p>
     </section>
 
@@ -313,69 +302,8 @@
     </section>
 
     <section class="card">
-      <div class="card-title"><span>Hàng đợi 5 video</span></div>
-      <div class="video-list">
-        <button type="button" class="video-item" onclick="openVideo('Xeo5bOP7PFc', 'How to love winter (even if you hate it!)', [
-          'What is your favourite season?',
-          'Do you prefer it when it is hot, cold, dry or wet?',
-          'Many people find the winter months hard.',
-          'There are things we can do to cheer ourselves up.'
-        ])">
-          <div>
-            <span class="video-title">1. How to love winter (even if you hate it!)</span>
-            <span class="video-meta">BBC Learning English</span>
-          </div>
-          <span class="video-action">Phát tại chỗ</span>
-        </button>
-
-        <button type="button" class="video-item" onclick="openVideo('vyPofYmxIJA', 'Everyday Grammar Video: Population', [
-          'We should continue talking about the noun population.',
-          'Experts said the population declined by one percent.',
-          'Overpopulation means too many people.'
-        ])">
-          <div>
-            <span class="video-title">2. Everyday Grammar Video: 'Population'</span>
-            <span class="video-meta">VOA Learning English</span>
-          </div>
-          <span class="video-action">Phát tại chỗ</span>
-        </button>
-
-        <button type="button" class="video-item" onclick="openVideo('N2uQWfV6Jr4', '4 ways to fix your attention span', [
-          'Our attention is being pulled in more directions than ever before.',
-          'How can you improve and better protect your attention span?',
-          'Give your brain the best chance at focusing.'
-        ])">
-          <div>
-            <span class="video-title">3. 4 ways to fix your attention span</span>
-            <span class="video-meta">TED-Ed</span>
-          </div>
-          <span class="video-action">Phát tại chỗ</span>
-        </button>
-
-        <button type="button" class="video-item" onclick="openVideo('AmlF6xq2SaQ', 'Easy English 11 - New York', [
-          'What do you like about your city?',
-          'I really love the energy of the streets.',
-          'It can be crowded, but it never feels boring.'
-        ])">
-          <div>
-            <span class="video-title">4. Easy English 11 - New York</span>
-            <span class="video-meta">Easy Languages</span>
-          </div>
-          <span class="video-action">Phát tại chỗ</span>
-        </button>
-
-        <button type="button" class="video-item" onclick="openVideo('7G09ElS_2-A', 'That will teach you!', [
-          'That will teach you to stay up so late!',
-          'We use this phrase when someone does something silly.',
-          'Well, that will teach you to check the weather first.'
-        ])">
-          <div>
-            <span class="video-title">5. That will teach you!</span>
-            <span class="video-meta">BBC Learning English</span>
-          </div>
-          <span class="video-action">Phát tại chỗ</span>
-        </button>
-      </div>
+      <div class="card-title"><span>Hàng đợi 5 video ngẫu nhiên</span></div>
+      <div id="videoList" class="video-list"></div>
     </section>
 
     <p class="footer-note">Dữ liệu lưu cục bộ trên trình duyệt.</p>
@@ -383,7 +311,7 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = "english_quota_v3_local";
+      var STORAGE_KEY = "english_quota_v5_local";
       var tasks = document.querySelectorAll(".task");
       var statusPill = document.getElementById("statusPill");
       var doneMsg = document.getElementById("doneMsg");
@@ -393,8 +321,40 @@
       var ytFrame = document.getElementById("ytFrame");
       var closeBtn = document.getElementById("closePlayerBtn");
       var playerTitle = document.getElementById("playerTitle");
+      var ytExternalLink = document.getElementById("ytExternalLink");
       var activeVideoTitle = document.getElementById("activeVideoTitle");
       var sentenceList = document.getElementById("sentenceList");
+      var videoListEl = document.getElementById("videoList");
+
+      // Khởi tạo danh sách video mẫu (bạn có thể thêm hàng ngàn mục vào mảng này)
+      var VIDEO_POOL = [
+        { id: "Xeo5bOP7PFc", title: "How to love winter (even if you hate it!)", meta: "BBC Learning English", sentences: ["What is your favourite season?", "Do you prefer it when it is hot, cold, dry or wet?", "Many people find the winter months hard."] },
+        { id: "vyPofYmxIJA", title: "Everyday Grammar Video: 'Population'", meta: "VOA Learning English", sentences: ["We should continue talking about the noun population.", "experts said the population declined by one percent."] },
+        { id: "N2uQWfV6Jr4", title: "4 ways to fix your attention span", meta: "TED-Ed", sentences: ["Our attention is being pulled in more directions than ever before.", "Give your brain the best chance at focusing."] },
+        { id: "AmlF6xq2SaQ", title: "Easy English 11 - What do you like about New York?", meta: "Easy Languages", sentences: ["What do you like about your city?", "I really love the energy of the streets."] },
+        { id: "7G09ElS_2-A", title: "That will teach you! : The English We Speak", meta: "BBC Learning English", sentences: ["That will teach you to stay up so late!", "We use this phrase when someone does something silly."] },
+        { id: "1ZpWfrPqDt4", title: "How to Start Over and Rebuild Your Life", meta: "The School of Life", sentences: ["It is completely normal to feel lost sometimes.", "Take one small step forward each day."] },
+        { id: "JtX8yF6GfU0", title: "Why You Should Read Books", meta: "Better Than Yesterday", sentences: ["Reading opens up new perspectives.", "Knowledge is the best investment."] }
+        // Thêm tiếp các video khác theo đúng cấu trúc ở đây...
+      ];
+
+      function shuffle(array) {
+        var currentIndex = array.length, randomIndex;
+        while (currentIndex != 0) {
+          randomIndex = Math.floor(Math.random() * currentIndex);
+          currentIndex--;
+          [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        }
+        return array;
+      }
+
+      function getRandomVideos(arr, count) {
+        var copy = arr.slice();
+        shuffle(copy);
+        return copy.slice(0, count);
+      }
+
+      var currentQueue = getRandomVideos(VIDEO_POOL, 5);
 
       var state = {
         checked: { nap: false, nhai: false, xuat: false },
@@ -448,6 +408,23 @@
         if (doneMsg) doneMsg.textContent = count === 3 ? "Đã xong" : "";
       }
 
+      function renderVideoList() {
+        if (!videoListEl) return;
+        videoListEl.innerHTML = "";
+        currentQueue.forEach(function (vid, index) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "video-item";
+          btn.onclick = function () { openVideo(vid.id, vid.title, vid.sentences); };
+          btn.innerHTML = '<div>' +
+                            '<span class="video-title">' + (index + 1) + '. ' + vid.title + '</span>' +
+                            '<span class="video-meta">' + vid.meta + '</span>' +
+                          '</div>' +
+                          '<span class="video-action">Phát tại chỗ</span>';
+          videoListEl.appendChild(btn);
+        });
+      }
+
       tasks.forEach(function (el) {
         var chk = el.querySelector("input[type='checkbox']");
         if (chk) {
@@ -496,7 +473,8 @@
       window.openVideo = function (id, title, sentences) {
         if (playerTitle) playerTitle.textContent = title;
         if (activeVideoTitle) activeVideoTitle.textContent = title;
-        if (ytFrame) ytFrame.src = "https://www.youtube.com/embed/" + id + "?autoplay=1";
+        if (ytExternalLink) ytExternalLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
+        if (ytFrame) ytFrame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=1&rel=0";
         if (playerWrap) playerWrap.classList.add("active");
 
         if (sentenceList) {
@@ -523,8 +501,8 @@
       };
 
       render();
+      renderVideoList();
     })();
   </script>
 </body>
 </html>
-
